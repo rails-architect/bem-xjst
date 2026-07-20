@@ -80,8 +80,8 @@ describe('Runtime applyNext()', function() {
       block('button').elem('control').elemMod('type', 'span').tag()('span');
     },
     { block: 'button', elem: 'control', elemMods: { disabled: true } },
-    '<span class="button__control button__control_disabled' +
-      ' button__control_type_span"></span>');
+    '<span class="button__control button__control--disabled' +
+      ' button__control--type_span"></span>');
   });
 
   it('should apply templates for new mod', function() {
@@ -93,7 +93,7 @@ describe('Runtime applyNext()', function() {
       block('button').mod('type', 'span').tag()('span');
     },
     { block: 'button' },
-    '<span class="button button_type_span"></span>');
+    '<span class="button button--type_span"></span>');
   });
 
   it('should apply base matcher while wrapping', function() {

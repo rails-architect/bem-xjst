@@ -8,7 +8,7 @@ describe('Modes .mod(modName, modVal)', function() {
       block('b1').mod('key', 'val').content()('ok');
     }, {
       block: 'b1', mods: { key: 'val' }
-    }, '<div class="b1 b1_key_val">ok</div>');
+    }, '<div class="b1 b1--key_val">ok</div>');
   });
 
   it('should match and process boolean mods', function() {
@@ -16,7 +16,7 @@ describe('Modes .mod(modName, modVal)', function() {
       block('b').mod('valid', true).tag()('span');
     },
     { block: 'b', mods: { valid: true } },
-    '<span class="b b_valid"></span>');
+    '<span class="b b--valid"></span>');
   });
 
   it('should match and process string mods', function() {
@@ -24,7 +24,7 @@ describe('Modes .mod(modName, modVal)', function() {
       block('b').mod('valid', 'yes').tag()('span');
     },
     { block: 'b', mods: { valid: 'yes' } },
-    '<span class="b b_valid_yes"></span>');
+    '<span class="b b--valid_yes"></span>');
   });
 
   it('should not match string values of boolean elemMods', function() {
@@ -32,7 +32,7 @@ describe('Modes .mod(modName, modVal)', function() {
       block('b').mod('valid', true).tag()('span');
     },
     { block: 'b', mods: { valid: 'valid' } },
-    '<div class="b b_valid_valid"></div>');
+    '<div class="b b--valid_valid"></div>');
   });
 
   describe('modVal types', function() {
@@ -41,7 +41,7 @@ describe('Modes .mod(modName, modVal)', function() {
         block('b').mod('m', 1).tag()('span');
       },
       { block: 'b', mods: { m: '1' } },
-      '<span class="b b_m_1"></span>');
+      '<span class="b b--m_1"></span>');
     });
 
     it('string should match to number', function() {
@@ -49,7 +49,7 @@ describe('Modes .mod(modName, modVal)', function() {
         block('b').mod('m', '1').tag()('span');
       },
       { block: 'b', mods: { m: 1 } },
-      '<span class="b b_m_1"></span>');
+      '<span class="b b--m_1"></span>');
     });
 
     it('boolean should match to string', function() {
@@ -57,7 +57,7 @@ describe('Modes .mod(modName, modVal)', function() {
         block('b').mod('m', true).tag()('span');
       },
       { block: 'b', mods: { m: 'true' } },
-      '<span class="b b_m_true"></span>');
+      '<span class="b b--m_true"></span>');
     });
 
     it('string should match to boolean', function() {
@@ -65,7 +65,7 @@ describe('Modes .mod(modName, modVal)', function() {
         block('b').mod('m', 'true').tag()('span');
       },
       { block: 'b', mods: { m: true } },
-      '<span class="b b_m"></span>');
+      '<span class="b b--m"></span>');
     });
 
     it('number 1 should not match to boolean true', function() {
@@ -73,7 +73,7 @@ describe('Modes .mod(modName, modVal)', function() {
         block('b').mod('m', 1).tag()('span');
       },
       { block: 'b', mods: { m: true } },
-      '<div class="b b_m"></div>');
+      '<div class="b b--m"></div>');
     });
 
     it('string 1 should not match to null', function() {
@@ -97,13 +97,13 @@ describe('Modes .mod(modName, modVal)', function() {
         { block: 'b', mods: { m: '' } },
         { block: 'b', mods: { no: 'test' } }
       ],
-      '<span class="b b_m"></span>' +
-      '<span class="b b_m_test"></span>' +
-      '<span class="b b_m_0"></span>' +
+      '<span class="b b--m"></span>' +
+      '<span class="b b--m_test"></span>' +
+      '<span class="b b--m_0"></span>' +
       '<div class="b"></div>' +
       '<div class="b"></div>' +
       '<div class="b"></div>' +
-      '<div class="b b_no_test"></div>');
+      '<div class="b b--no_test"></div>');
     });
   });
 });

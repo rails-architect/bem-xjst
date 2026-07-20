@@ -64,7 +64,7 @@ describe('BEMJSON mix', function() {
         block: 'b',
         mix: { mods: { m: 'v' } }
       },
-      '<div class="b b_m_v"></div>');
+      '<div class="b b--m_v"></div>');
     });
   });
 
@@ -79,7 +79,7 @@ describe('BEMJSON mix', function() {
           mix: { block: 'b', mods: { m: 'v' } }
         }
       },
-      '<div class="b"><div class="b__e b b_m_v"></div></div>');
+      '<div class="b"><div class="b__e b b--m_v"></div></div>');
     });
 
     it('should duplicate block class ' +
@@ -96,7 +96,7 @@ describe('BEMJSON mix', function() {
           ]
         }
       },
-      '<div class="b"><div class="b__e b b_m1_v1 b b_m2_v2"></div></div>');
+      '<div class="b"><div class="b__e b b--m1_v1 b b--m2_v2"></div></div>');
     });
 
     it('should not duplicate block class if mix mods without block ' +
@@ -108,7 +108,7 @@ describe('BEMJSON mix', function() {
         mods: { m1: 'v1' },
         mix: { mods: { m2: 'v2' } }
       },
-      '<div class="b b_m1_v1 b_m2_v2"></div>');
+      '<div class="b b--m1_v1 b--m2_v2"></div>');
     });
 
     it('should duplicate mix mods class if mix the same block with mods',
@@ -121,7 +121,7 @@ describe('BEMJSON mix', function() {
         mods: { m: 'v' },
         mix: { mods: { m: 'v' } }
       },
-      '<div class="b b_m_v b_m_v"></div>');
+      '<div class="b b--m_v b--m_v"></div>');
     });
 
     it('should not duplicate block class if mix is the same block with mods',
@@ -134,7 +134,7 @@ describe('BEMJSON mix', function() {
           { block: 'b', mods: { m2: 'v2' } }
         ]
       },
-      '<div class="b b_m1_v1 b_m2_v2"></div>');
+      '<div class="b b--m1_v1 b--m2_v2"></div>');
     });
 
     it('should duplicate block mods class if mix is the same block with mods',
@@ -149,7 +149,7 @@ describe('BEMJSON mix', function() {
         mods: { m: 'v' },
         mix: { block: 'b', mods: { m: 'v' } }
       },
-      '<div class="b b_m_v b_m_v"></div>');
+      '<div class="b b--m_v b--m_v"></div>');
     });
   });
 
@@ -203,7 +203,7 @@ describe('BEMJSON mix', function() {
         elem: 'e',
         mix: { elem: 'e', elemMods: { modname: 'modval' } }
       },
-      '<div class="b__e b__e_modname_modval"></div>');
+      '<div class="b__e b__e--modname_modval"></div>');
     });
 
     it('should not duplicate elem class ' +
@@ -215,7 +215,7 @@ describe('BEMJSON mix', function() {
         elem: 'e',
         mix: { block: 'b', elem: 'e', elemMods: { modname: 'modval' } }
       },
-      '<div class="b__e b__e_modname_modval"></div>');
+      '<div class="b__e b__e--modname_modval"></div>');
     });
 
     it('should duplicate elem elemMod class ' +
@@ -234,8 +234,8 @@ describe('BEMJSON mix', function() {
           mix: { elem: 'e', elemMods: { modname: 'modval' } }
         }
       },
-      '<div class="b"><div class="b__e b__e_modname_modval ' +
-        'b__e_modname_modval"></div></div>');
+      '<div class="b"><div class="b__e b__e--modname_modval ' +
+        'b__e--modname_modval"></div></div>');
     });
   });
 
@@ -257,7 +257,7 @@ describe('BEMJSON mix', function() {
           }
         }
       },
-      '<div class="b1 b2__e b3 b3_test_opa b4 b5"></div>');
+      '<div class="b1 b2__e b3 b3--test_opa b4 b5"></div>');
     });
 
     it('should support nested mix with js params', function() {
@@ -278,7 +278,7 @@ describe('BEMJSON mix', function() {
           }
         }
       },
-      '<div class="b1 b2__e b3 b3_test_opa b4 b5 i-bem" ' +
+      '<div class="b1 b2__e b3 b3--test_opa b4 b5 i-bem" ' +
         'data-bem=\'{"b3":{"data":"123"},"b4":{"t":1}}\'></div>');
     });
   });

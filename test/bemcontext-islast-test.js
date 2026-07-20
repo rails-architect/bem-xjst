@@ -30,7 +30,7 @@ describe('BEMContext this.isLast()', function() {
       }
     ], '<table><tr class="b1"><td></td><td></td></tr></table>' +
       '<div class="b1">first</div>' +
-      '<div class="b1 b1_position_last">last</div>');
+      '<div class="b1 b1--position_last">last</div>');
   });
 
   it('should preserve position', function() {
@@ -44,6 +44,6 @@ describe('BEMContext this.isLast()', function() {
       { block: 'button' }
     ],
       '<div class="button"></div>' +
-      '<div class="button button_last_yes"></div>');
+      '<div class="button button--last_yes"></div>');
   });
 });

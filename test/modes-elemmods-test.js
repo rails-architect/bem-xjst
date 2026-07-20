@@ -9,7 +9,7 @@ describe('Modes elemMods', function() {
       });
     },
     { block: 'button', elem: 'e' },
-    '<div class="button__e button__e_size_l"></div>');
+    '<div class="button__e button__e--size_l"></div>');
   });
 
   it('should support elemMods with object literal', function() {
@@ -17,7 +17,7 @@ describe('Modes elemMods', function() {
       block('button').elem('e').elemMods()({ size: 'l' });
     },
     { block: 'button', elem: 'e' },
-    '<div class="button__e button__e_size_l"></div>');
+    '<div class="button__e button__e--size_l"></div>');
   });
 
   it('should rewrite elemMods from bemjson if no other mods templates',
@@ -28,7 +28,7 @@ describe('Modes elemMods', function() {
       });
     },
     { block: 'button', elem: 'e', elemMods: { size: 's' } },
-    '<div class="button__e button__e_size_l"></div>');
+    '<div class="button__e button__e--size_l"></div>');
   });
 
   it('should rewrite previous elemMods', function() {
@@ -43,7 +43,7 @@ describe('Modes elemMods', function() {
       );
     },
     { block: 'button', elem: 'e', elemMods: { type: 'promo' } },
-    '<div class="button__e button__e_size_xl"></div>');
+    '<div class="button__e button__e--size_xl"></div>');
   });
 
   it('should return this.elemMods by default', function() {
@@ -68,7 +68,7 @@ describe('Modes elemMods', function() {
       );
     },
     { block: 'a', elem: 'e' },
-    '<span class="a__e a__e_test_ok"></span>');
+    '<span class="a__e a__e--test_ok"></span>');
   });
 
   it('should support applyNext()', function() {
@@ -83,6 +83,6 @@ describe('Modes elemMods', function() {
       );
     },
     { block: 'b', elem: 'e',  elemMods: { type: 'promo' } },
-    '<div class="b__e b__e_type_promo b__e_theme_dark b__e_size_xl"></div>');
+    '<div class="b__e b__e--type_promo b__e--theme_dark b__e--size_xl"></div>');
   });
 });
