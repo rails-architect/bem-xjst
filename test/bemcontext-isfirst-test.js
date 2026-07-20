@@ -16,7 +16,7 @@ describe('BEMContext this.isFirst()', function() {
       { block: 'button' },
       { block: 'button' }
     ],
-      '<div class="button button_first_yes"></div>' +
+      '<div class="button button--first_yes"></div>' +
       '<div class="button"></div>');
   });
 
@@ -38,9 +38,9 @@ describe('BEMContext this.isFirst()', function() {
       ]
     },
     '<div class="button">' +
-    '<div class="button__inner button__inner_first_yes"></div>' +
+    '<div class="button__inner button__inner--first_yes"></div>' +
     '<div class="button__inner"></div>' +
-    '<div class="button__inner button__inner_last_yes"></div>' +
+    '<div class="button__inner button__inner--last_yes"></div>' +
     '</div>');
   });
 
@@ -55,8 +55,8 @@ describe('BEMContext this.isFirst()', function() {
     },
     { block: 'button', content: { elem: 'inner' } },
     '<div class="button">' +
-    '<div class="button__inner button__inner_first_yes' +
-    ' button__inner_last_yes"></div>' +
+    '<div class="button__inner button__inner--first_yes' +
+    ' button__inner--last_yes"></div>' +
     '</div>');
   });
 
@@ -84,11 +84,11 @@ describe('BEMContext this.isFirst()', function() {
       },
       null
     ],
-    '<div class="button button_first_yes"></div>' +
+    '<div class="button button--first_yes"></div>' +
     '<div>' +
-    '<div class="button button_first_yes"></div>' +
+    '<div class="button button--first_yes"></div>' +
     '<div class="button"></div>' +
-    '<div class="button button_last_yes"></div>' +
+    '<div class="button button--last_yes"></div>' +
     '</div>');
   });
 });

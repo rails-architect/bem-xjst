@@ -48,9 +48,9 @@ describe('BEMContext this.position', function() {
       content: [ { elem: 'item' }, { elem: 'item' }, { elem: 'item' } ]
     },
     '<div class="menu">' +
-    '<div class="menu__item menu__item_pos_1"></div>' +
-    '<div class="menu__item menu__item_pos_2"></div>' +
-    '<div class="menu__item menu__item_pos_3"></div>' +
+    '<div class="menu__item menu__item--pos_1"></div>' +
+    '<div class="menu__item menu__item--pos_2"></div>' +
+    '<div class="menu__item menu__item--pos_3"></div>' +
     '</div>');
   });
 
@@ -68,9 +68,9 @@ describe('BEMContext this.position', function() {
       ]
     },
     '<div class="menu">' +
-    '<div class="menu__item menu__item_pos_1"></div>' +
-    '<div class="menu__item menu__item_pos_2"></div>' +
-    '<div class="menu__item menu__item_pos_3"></div>' +
+    '<div class="menu__item menu__item--pos_1"></div>' +
+    '<div class="menu__item menu__item--pos_2"></div>' +
+    '<div class="menu__item menu__item--pos_3"></div>' +
     '</div>');
   });
 
@@ -126,8 +126,8 @@ describe('BEMContext this.position', function() {
         .addMods()({ last: 'yes' });
     },
     [ { block: 'a' }, { block: 'a' }, { block: 'a' } ],
-    '<div class="b b_first_yes"></div><div class="b"></div>' +
-      '<div class="b b_last_yes"></div>');
+    '<div class="b b--first_yes"></div><div class="b"></div>' +
+      '<div class="b b--last_yes"></div>');
   });
 
 
@@ -149,9 +149,9 @@ describe('BEMContext this.position', function() {
     },
     { block: 'a', content: [ { block: 'b' }, { block: 'b' } ] },
     '<div class="a">' +
-      '<div class="b b_first_yes p_1"></div>' +
+      '<div class="b b--first_yes p_1"></div>' +
       '<div class="b p_2"></div>' +
-      '<div class="b b_last_yes added p_3"></div>' +
+      '<div class="b b--last_yes added p_3"></div>' +
     '</div>');
   });
 
@@ -173,9 +173,9 @@ describe('BEMContext this.position', function() {
     },
     { block: 'a', content: [ { block: 'b' }, { block: 'b' } ] },
     '<div class="a">' +
-      '<div class="b b_first_yes added p_1"></div>' +
+      '<div class="b b--first_yes added p_1"></div>' +
       '<div class="b p_2"></div>' +
-      '<div class="b b_last_yes p_3"></div>' +
+      '<div class="b b--last_yes p_3"></div>' +
     '</div>');
   });
 

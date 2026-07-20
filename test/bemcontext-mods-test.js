@@ -19,7 +19,7 @@ describe('BEMContext this.mods', function() {
       });
     }, {
       block: 'b1'
-    }, '<div class="b1 b1_a_b"></div>');
+    }, '<div class="b1 b1--a_b"></div>');
   });
 
   it('should inherit mods properly', function() {
@@ -30,7 +30,7 @@ describe('BEMContext this.mods', function() {
     }, {
       block: 'b1',
       mods: { a: 'b' }
-    }, '<div class="b1 b1_a_b"><span class="b1__e1"></span></div>');
+    }, '<div class="b1 b1--a_b"><span class="b1__e1"></span></div>');
   });
 
   it('should match on changed mods', function() {
@@ -60,7 +60,7 @@ describe('BEMContext this.mods', function() {
     }, {
       block: 'b1',
       mods: { a: 'b' }
-    }, '<div class="b1 b1_a_b"><span class="b1__e1"></span></div>');
+    }, '<div class="b1 b1--a_b"><span class="b1__e1"></span></div>');
   });
 
   it('should restore mods', function() {
@@ -74,7 +74,7 @@ describe('BEMContext this.mods', function() {
       content: {
         block: 'b2'
       }
-    }, '<div class="b1 b1_a_b"><div class="b2">yes</div></div>');
+    }, '<div class="b1 b1--a_b"><div class="b2">yes</div></div>');
   });
 
   it('should lazily override mods without propagating them', function() {
@@ -87,7 +87,7 @@ describe('BEMContext this.mods', function() {
       content: {
         block: 'b2'
       }
-    }, '<div class="b1 b1_a_yes"><div class="b2"></div></div>');
+    }, '<div class="b1 b1--a_yes"><div class="b2"></div></div>');
   });
 
   it('should support changing mods in runtime', function() {
@@ -100,7 +100,7 @@ describe('BEMContext this.mods', function() {
     }, {
       block: 'b1',
       mods: { m1: 'v1' }
-    }, '<div class="b1 b1_m1_v1 b1_m2_v2"></div>');
+    }, '<div class="b1 b1--m1_v1 b1--m2_v2"></div>');
   });
 
   it('should keep `mods` in case of same block', function () {
@@ -112,7 +112,7 @@ describe('BEMContext this.mods', function() {
       block: 'b1',
       mods: { a: 1 },
       content: { block: 'b1', elem: 'e1' }
-    }, '<div class="b1 b1_a_1"><div class="b1__e1">{"a":1}' +
+    }, '<div class="b1 b1--a_1"><div class="b1__e1">{"a":1}' +
       '</div></div>');
   });
 
@@ -125,7 +125,7 @@ describe('BEMContext this.mods', function() {
       block: 'b1',
       mods: { a: 1 },
       content: { block: 'b1', mods: {}, elem: 'e1' }
-    }, '<div class="b1 b1_a_1"><div class="b1__e1">{}' +
+    }, '<div class="b1 b1--a_1"><div class="b1__e1">{}' +
       '</div></div>');
   });
 });

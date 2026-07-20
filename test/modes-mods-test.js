@@ -9,7 +9,7 @@ describe('Modes mods', function() {
       });
     },
     { block: 'button' },
-    '<div class="button button_size_l"></div>');
+    '<div class="button button--size_l"></div>');
   });
 
   it('should support mods with object literal', function() {
@@ -17,7 +17,7 @@ describe('Modes mods', function() {
       block('button').mods()({ size: 'l' });
     },
     { block: 'button' },
-    '<div class="button button_size_l"></div>');
+    '<div class="button button--size_l"></div>');
   });
 
   it('should rewrite mods from bemjson if no other mods templates',
@@ -28,7 +28,7 @@ describe('Modes mods', function() {
       });
     },
     { block: 'button', mods: { size: 's' } },
-    '<div class="button button_size_l"></div>');
+    '<div class="button button--size_l"></div>');
   });
 
   it('should rewrite previous mods', function() {
@@ -43,7 +43,7 @@ describe('Modes mods', function() {
       );
     },
     { block: 'button', mods: { type: 'promo' } },
-    '<div class="button button_size_xl"></div>');
+    '<div class="button button--size_xl"></div>');
   });
 
   it('should return this.mods by default', function() {
@@ -63,7 +63,7 @@ describe('Modes mods', function() {
       );
     },
     { block: 'a' },
-    '<span class="a a_test_ok"></span>');
+    '<span class="a a--test_ok"></span>');
   });
 
   it('should support applyNext()', function() {
@@ -78,6 +78,6 @@ describe('Modes mods', function() {
       );
     },
     { block: 'b', mods: { type: 'promo' } },
-    '<div class="b b_type_promo b_theme_dark b_size_xl"></div>');
+    '<div class="b b--type_promo b--theme_dark b--size_xl"></div>');
   });
 });

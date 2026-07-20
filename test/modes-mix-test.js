@@ -72,7 +72,7 @@ describe('Modes mix', function() {
           { block: 'b1' }
         ])
       );
-    }, { block: 'b1' }, '<a class="b1 b2 b2_modname_modval"></a>');
+    }, { block: 'b1' }, '<a class="b1 b2 b2--modname_modval"></a>');
   });
 
   it('should support nested mix', function() {
@@ -94,8 +94,9 @@ describe('Modes mix', function() {
       mods: {
         x: 10
       }
-    }, '<a class="b1 b1_x_10 b2 b2_modname_modval b3__e3 b3__e3_modname_1">' +
-      '</a>');
+    }, '<a class="b1 b1--x_10 b2 b2--modname_modval' +
+       ' b3__e3 b3__e3--modname_1">' +
+       '</a>');
   });
 
   it('should check that mix do not overwrite jsParams', function() {
@@ -178,7 +179,7 @@ describe('Modes mix', function() {
       block: 'b',
       elem: 'e',
       mix: { block: 'bemjson' }
-    }, '<div class="replace b__e sprite sprite_test_opa bemjson"></div>');
+    }, '<div class="replace b__e sprite sprite--test_opa bemjson"></div>');
   });
 
   it('should work with undefined nested mix', function() {

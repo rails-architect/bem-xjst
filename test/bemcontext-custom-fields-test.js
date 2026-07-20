@@ -26,6 +26,6 @@ describe('BEMContext: custom BEMJSON fields', function() {
       mods: { disabled: true },
       content: { elem: 'control' }
     },
-    '<div class="select select_disabled">666</div>');
+    '<div class="select select--disabled">666</div>');
   });
 });

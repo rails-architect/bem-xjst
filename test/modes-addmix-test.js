@@ -27,7 +27,7 @@ describe('Modes addMix', function() {
       });
     },
     { block: 'b' },
-    '<div class="b b_type_test"></div>');
+    '<div class="b b--type_test"></div>');
   });
 
   it('should accumulate result', function() {

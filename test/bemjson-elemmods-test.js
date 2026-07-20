@@ -9,7 +9,7 @@ describe('BEMJSON elemMods', function() {
         elem: 'e',
         elemMods: { type: 'button' }
       },
-      '<div class="b__e b__e_type_button"></div>');
+      '<div class="b__e b__e--type_button"></div>');
   });
 
   it('should take elemMods from BEMJSON', function() {
@@ -23,7 +23,7 @@ describe('BEMJSON elemMods', function() {
         elem: 'e1',
         elemMods: { a: 'yes' }
       }
-    }, '<div class="b1"><div class="b1__e1 b1__e1_a_yes">yes</div></div>');
+    }, '<div class="b1"><div class="b1__e1 b1__e1--a_yes">yes</div></div>');
   });
 
   it('should restore elemMods', function() {
@@ -44,7 +44,7 @@ describe('BEMJSON elemMods', function() {
         }
       }
 
-    }, '<div class="b1"><div class="b1__e1 b1__e1_a_no">' +
+    }, '<div class="b1"><div class="b1__e1 b1__e1--a_no">' +
       '<div class="b2__e1">yes</div></div></div>');
   });
 

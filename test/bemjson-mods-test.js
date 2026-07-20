@@ -65,13 +65,13 @@ describe('BEMJSON mods', function() {
       block: 'b1',
       mods: { a: 1 },
       content: { block: 'b1' }
-    }, '<div class="b1 b1_a_1"><div class="b1"></div></div>');
+    }, '<div class="b1 b1--a_1"><div class="b1"></div></div>');
   });
 
   it('should not render epmty modName mods', function() {
     test(function() {}, {
       block: 'b',
       mods: { a: 1, '': 2 }
-    }, '<div class="b b_a_1"></div>');
+    }, '<div class="b b--a_1"></div>');
   });
 });

@@ -11,7 +11,7 @@ describe('Modes addMods', function() {
       );
     },
     { block: 'button' },
-    '<div class="button button_size_l"></div>');
+    '<div class="button button--size_l"></div>');
   });
 
   it('should support addMods with object literal', function() {
@@ -19,7 +19,7 @@ describe('Modes addMods', function() {
       block('button').addMods()({ size: 'l' });
     },
     { block: 'button' },
-    '<div class="button button_size_l"></div>');
+    '<div class="button button--size_l"></div>');
   });
 
   it('should rewrite mods from bemjson if no other mods templates',
@@ -30,7 +30,7 @@ describe('Modes addMods', function() {
       });
     },
     { block: 'button', mods: { size: 's' } },
-    '<div class="button button_size_l"></div>');
+    '<div class="button button--size_l"></div>');
   });
 
   it('should apply templates for mods after mods changes', function() {
@@ -43,7 +43,7 @@ describe('Modes addMods', function() {
       );
     },
     { block: 'a' },
-    '<span class="a a_withTag_span a_withMix_test test"></span>');
+    '<span class="a a--withTag_span a--withMix_test test"></span>');
   });
 
   it('should accumulate result', function() {
@@ -58,6 +58,6 @@ describe('Modes addMods', function() {
       );
     },
     { block: 'button' },
-    '<div class="button button_theme_dark button_size_xl"></div>');
+    '<div class="button button--theme_dark button--size_xl"></div>');
   });
 });

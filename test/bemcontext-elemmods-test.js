@@ -34,6 +34,6 @@ describe('BEMContext this.elemMods', function() {
     }, {
       block: 'b1',
       elem: 'e1'
-    }, '<div class="b1__e1 b1__e1_a_b"></div>');
+    }, '<div class="b1__e1 b1__e1--a_b"></div>');
   });
 });

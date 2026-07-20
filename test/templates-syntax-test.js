@@ -40,7 +40,7 @@ describe('Templates syntax', function() {
       tag().block('b').mod('m', 'v')('b');
     },
     { block: 'b', mods: { m: 'v' } },
-    '<b class="b b_m_v"></b>');
+    '<b class="b b--m_v"></b>');
   });
 
   it('should throw error when no block subpredicate', function() {
@@ -157,7 +157,7 @@ describe('Templates syntax', function() {
             block('b').mod('modName', 'modVal')({ tag: 'span', mix: 'mixed' });
           },
           { block: 'b', mods: { modName: 'modVal' } },
-          '<span class="b b_modName_modVal mixed"></span>');
+          '<span class="b b--modName_modVal mixed"></span>');
       });
 
       it('elem() mode', function() {
@@ -176,7 +176,7 @@ describe('Templates syntax', function() {
               ({ tag: 'span', mix: 'mixed' });
           },
           { block: 'b', elem: 'e', elemMods: { elemModName: 'elemModVal' } },
-          '<span class="b__e b__e_elemModName_elemModVal mixed"></span>');
+          '<span class="b__e b__e--elemModName_elemModVal mixed"></span>');
       });
 
       it('custom user defined mode', function() {
@@ -238,7 +238,7 @@ describe('Templates syntax', function() {
             block('b').elem('e')({ addElemMods: { templ: 'test' } });
           },
           { block: 'b', elem: 'e', elemMods: { bemjson: 'some' } },
-          '<div class="b__e b__e_bemjson_some b__e_templ_test"></div>');
+          '<div class="b__e b__e--bemjson_some b__e--templ_test"></div>');
       });
 
       it('addJs() mode should add js-params and i-bem className', function() {
@@ -263,7 +263,7 @@ describe('Templates syntax', function() {
             block('b')({ addMods: { templ: 'test' } });
           },
           { block: 'b', mods: { bemjson: 'some' } },
-          '<div class="b b_bemjson_some b_templ_test"></div>');
+          '<div class="b b--bemjson_some b--templ_test"></div>');
       });
 
       it('appendContent() mode should append content', function() {
@@ -316,7 +316,7 @@ describe('Templates syntax', function() {
             block('b').elem('e')({ elemMods: { templ: 'test' } });
           },
           { block: 'b', elem: 'e', elemMods: { bemjson: 'some' } },
-          '<div class="b__e b__e_templ_test"></div>');
+          '<div class="b__e b__e--templ_test"></div>');
       });
 
       it('js() mode should override js from BEMJSON', function() {
@@ -340,7 +340,7 @@ describe('Templates syntax', function() {
             block('b')({ mods: { templ: 'test' } });
           },
           { block: 'b', mods: { bemjson: 'some' } },
-          '<div class="b b_templ_test"></div>');
+          '<div class="b b--templ_test"></div>');
       });
 
       it('prependContent() mode should prepend content', function() {
@@ -380,7 +380,7 @@ describe('Templates syntax', function() {
             });
           },
           { block: 'b', elem: 'e' },
-          '<div class="b__e b__e_mix_doesnt-work-as-mix-for-block-b"></div>');
+          '<div class="b__e b__e--mix_doesnt-work-as-mix-for-block-b"></div>');
       });
 
       it('addJs() mode', function() {
@@ -411,7 +411,7 @@ describe('Templates syntax', function() {
             });
           },
           { block: 'b' },
-          '<div class="b b_mix_doesnt-work-as-mix-for-block-b"></div>');
+          '<div class="b b--mix_doesnt-work-as-mix-for-block-b"></div>');
       });
 
       it('appendContent() mode', function() {
@@ -507,8 +507,8 @@ describe('Templates syntax', function() {
             });
           },
           { block: 'b', elem: 'e' },
-          '<div class="b__e b__e_shortcut_doesnt-work ' +
-          'b__e_mix_doesnt-work-as-mix-for-block-b"></div>');
+          '<div class="b__e b__e--shortcut_doesnt-work ' +
+          'b__e--mix_doesnt-work-as-mix-for-block-b"></div>');
       });
 
       it('prependContent() mode', function() {
