@@ -1,12 +1,78 @@
 # bem-xjst
 
-Declarative template engine for the browser and server with regular JS syntax.
+Declarative template engine for the browser and server with regular JavaScript syntax.
 
-[![NPM version](http://img.shields.io/npm/v/bem-xjst.svg?style=flat)](http://www.npmjs.org/package/bem-xjst)
-[![Build Status](http://img.shields.io/travis/bem/bem-xjst/master.svg)](https://travis-ci.org/bem/bem-xjst)
-[![Dependency Status](https://david-dm.org/bem/bem-xjst.svg)](https://david-dm.org/bem/bem-xjst)
-[![devDependency Status](https://david-dm.org/bem/bem-xjst/dev-status.svg)](https://david-dm.org/bem/bem-xjst#info=devDependencies)
-[![Coverage Status](https://coveralls.io/repos/github/bem/bem-xjst/badge.svg?branch=coverage-badge)](https://coveralls.io/github/bem/bem-xjst?branch=coverage-badge)
+This repository is a fork of [`bem/bem-xjst`](https://github.com/bem/bem-xjst) with support for the **Two Dashes** BEM naming convention.
+
+## Two Dashes naming convention
+
+This fork uses `--` as the separator between a BEM entity and a modifier name.
+
+```text
+block--mod
+block--mod_value
+block__elem--mod
+block__elem--mod_value
+```
+
+The separator between a modifier name and its value remains `_`.
+
+For example, the following BEMJSON:
+
+```js
+{
+  block: 'button',
+  mods: {
+    disabled: true,
+    theme: 'action'
+  },
+  content: {
+    elem: 'icon',
+    elemMods: {
+      size: 'large'
+    }
+  }
+}
+```
+
+is rendered as:
+
+```html
+<div class="button button--disabled button--theme_action">
+  <div class="button__icon button__icon--size_large"></div>
+</div>
+```
+
+This fork does **not** use `--` as the separator between a modifier name and its value:
+
+```text
+block--mod--value
+block__elem--mod--value
+```
+
+Use this package together with the corresponding [`bem-core`](https://github.com/rails-architect/bem-core) fork and other BEM tools configured for the same naming convention.
+
+## Differences from upstream
+
+The upstream project uses the classic BEM naming convention:
+
+```text
+block_mod
+block_mod_value
+block__elem_mod
+block__elem_mod_value
+```
+
+This fork uses the Two Dashes convention:
+
+```text
+block--mod
+block--mod_value
+block__elem--mod
+block__elem--mod_value
+```
+
+The template syntax and BEMJSON input format remain unchanged. The difference applies to generated BEM class names.
 
 ## Features
 
@@ -35,7 +101,7 @@ block('list')({ tag: 'ul' });
 block('item')({ tag: 'li' });
 ```
 
-We can apply these two declarative-style templates templates to data:
+We can apply these two declarative-style templates to data:
 ```js
 {
   block: 'list',
@@ -83,7 +149,7 @@ As you can see templates are as simple as CSS.
 
 ### Automatic recursive traversing upon input data
 
-In the example above you may have noticed that bem-xjst automaticaly traverses input data by `content` fields. This behaviour is default feature of bem-xjst.
+In the example above you may have noticed that bem-xjst automatically traverses input data by `content` fields. This behavior is a default feature of bem-xjst.
 
 ### Default rendering
 
@@ -112,7 +178,7 @@ That is more than half of the work ;) You will add the salt (couple of templates
 
 Written in JavaScript, so the entire JavaScript infrastructure is available for checking code quality and conforming to best practices.
 
-Since templates is a regular JavaScript code you can use automatic syntax validator from your editor and tools like JSHint/ESLint.
+Since templates are regular JavaScript code you can use automatic syntax validator from your editor and tools like JSHint/ESLint.
 
 ### Runs on a server and client
 
@@ -139,16 +205,15 @@ See documentation:
 [Online demo](https://bem.github.io/bem-xjst/) allows you to share code snippets, change versions and etc. Happy templating!
 
 
-### Install npm package
+## Install from GitHub
 
-To compile bem-xjst, you need [Node.js](https://nodejs.org/) v0.10 or later, and [npm](https://www.npmjs.com/).
+To compile `bem-xjst`, you need [Node.js](https://nodejs.org/) and [npm](https://www.npmjs.com/).
+
+Install the package directly from GitHub:
 
 ```bash
-npm install bem-xjst
+npm install github:rails-architect/bem-xjst#master
 ```
-
-Copy-paste [example from quick start](https://github.com/bem/bem-xjst/blob/master/docs/en/2-quick-start.md#basic-example) or see [simple example](https://github.com/bem/bem-xjst/tree/master/examples/simple-page) from repository. Then read [documentation](https://github.com/bem/bem-xjst/blob/master/docs/en/) and start experimenting with bem-xjst.
-
 
 ## Is bem-xjst used in production?
 
@@ -156,21 +221,21 @@ Yes. A lot of projects in [Yandex](https://company.yandex.com/) and Alfa-Bank, a
 
 ## Benchmarks
 
-See [readme](https://github.com/bem/bem-xjst/tree/master/bench).
+See [readme](https://github.com/rails-architect/bem-xjst/tree/master/bench).
 
 ## Runtime linter
 
-See [readme](https://github.com/bem/bem-xjst/tree/master/runtime-lint).
+See [readme](https://github.com/rails-architect/bem-xjst/tree/master/runtime-lint).
 
 ## Static linter and migration tool for templates
 
-See [readme](https://github.com/bem/bem-xjst/tree/master/migration).
+See [readme](https://github.com/rails-architect/bem-xjst/tree/master/migration).
 
 ## Links
 
  * [Documentation](https://en.bem.info/platform/bem-xjst/)
- * [Changelog](CHANGELOG.md) and [releases notes](https://github.com/bem/bem-xjst/releases)
- * [Contributing guide](https://github.com/bem/bem-xjst/blob/master/CONTRIBUTING.md)
+ * [Changelog](CHANGELOG.md) and [releases notes](https://github.com/rails-architect/bem-xjst/releases)
+ * [Contributing guide](https://github.com/rails-architect/bem-xjst/blob/master/CONTRIBUTING.md)
  * [Online demo](https://bem.github.io/bem-xjst/) (you can share code snippets)
  * Twitter account: [@bemxjst](https://twitter.com/bemxjst)
- * [Migration guides](https://github.com/bem/bem-xjst/wiki/Migration-guides) for all major versions
+ * [Migration guides](https://github.com/rails-architect/bem-xjst/wiki/Migration-guides) for all major versions
