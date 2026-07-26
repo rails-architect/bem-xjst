@@ -1,27 +1,92 @@
 # bem-xjst
+Декларативный шаблонизатор для браузера и сервера с использованием обычного синтаксиса JavaScript.
 
-Декларативный шаблонизатор
+Этот репозиторий является форком [`bem/bem-xjst`](https://github.com/bem/bem-xjst) с поддержкой соглашения об именовании БЭМ **Two Dashes**.
 
-[![NPM version](http://img.shields.io/npm/v/bem-xjst.svg?style=flat)](http://www.npmjs.org/package/bem-xjst)
-[![Build Status](http://img.shields.io/travis/bem/bem-xjst/master.svg)](https://travis-ci.org/bem/bem-xjst)
-[![Dependency Status](https://david-dm.org/bem/bem-xjst.svg)](https://david-dm.org/bem/bem-xjst)
-[![devDependency Status](https://david-dm.org/bem/bem-xjst/dev-status.svg)](https://david-dm.org/bem/bem-xjst#info=devDependencies)
-[![Coverage Status](https://coveralls.io/repos/github/bem/bem-xjst/badge.svg?branch=coverage-badge)](https://coveralls.io/github/bem/bem-xjst?branch=coverage-badge)
+## Соглашение об именовании Two Dashes
+
+В этом форке `--` используется как разделитель между БЭМ-сущностью и именем модификатора.
+
+```text
+block--mod
+block--mod_value
+block__elem--mod
+block__elem--mod_value
+```
+
+Разделителем между именем модификатора и его значением остаётся `_`.
+
+Например, следующий BEMJSON:
+
+```js
+{
+  block: 'button',
+  mods: {
+    disabled: true,
+    theme: 'action'
+  },
+  content: {
+    elem: 'icon',
+    elemMods: {
+      size: 'large'
+    }
+  }
+}
+```
+
+будет преобразован в:
+
+```html
+<div class="button button--disabled button--theme_action">
+  <div class="button__icon button__icon--size_large"></div>
+</div>
+```
+
+В этом форке `--` **не используется** как разделитель между именем модификатора и его значением:
+
+```text
+block--mod--value
+block__elem--mod--value
+```
+
+Используйте этот пакет вместе с соответствующим форком [`bem-core`](https://github.com/rails-architect/bem-core) и другими БЭМ-инструментами, настроенными на то же соглашение об именовании.
+
+## Отличия от исходного проекта
+
+В исходном проекте используется классическое соглашение об именовании БЭМ:
+
+```text
+block_mod
+block_mod_value
+block__elem_mod
+block__elem_mod_value
+```
+
+В этом форке используется соглашение Two Dashes:
+
+```text
+block--mod
+block--mod_value
+block__elem--mod
+block__elem--mod_value
+```
+
+Синтаксис шаблонов и формат входных данных BEMJSON остаются без изменений. Отличие относится только к генерируемым именам БЭМ-классов.
 
 ## Отличительные черты
 
 ### Шаблоны расширяемы: их можно переопределить или доопределить
 
-Вы можете переопределить или расширить шаблоны отвечающие за генерацию отдельных
+Вы можете переопределить или расширить шаблоны, отвечающие за генерацию отдельных
 частей вывода: HTML-тега, HTML-атрибутов или содержимого узла. Например:
 
 ```js
 block('link')({ tag: 'span' });
 // Этот шаблон определяет тег для всех блоков `link`.
-// Режим `tag` может быть переопределен по произвольному условию.
+// Режим `tag` может быть переопределён по произвольному условию.
 
 block('link').match((node, ctx) => ctx.url)({ tag: 'a' });
-// Этот шаблон определяет тег `a` только в случае если в блоке `link` есть поле `url`.
+// Этот шаблон определяет тег `a` только в случае, если в блоке `link` есть поле `url`.
 // Иначе тег будет `span`, как определено в предыдущем шаблоне.
 ```
 
@@ -35,10 +100,10 @@ block('list')({ tag: 'ul' });
 block('item')({ tag: 'li' });
 ```
 
-Для каждого блока `list` выполнится шаблон про тег `ul`. Для каждого блока
-`item` — шаблон про тег `li`.
+Для каждого блока `list` будет применён шаблон с тегом `ul`. Для каждого блока
+`item` — шаблон с тегом `li`.
 
-Например для входных данных:
+Например, для входных данных:
 ```js
 {
   block: 'list',
@@ -84,7 +149,7 @@ block('item')({ tag: 'li' });
 </ul>
 ```
 
-Использовать декларативные шаблоны так же просто как и CSS для HTML.
+Использовать декларативные шаблоны так же просто, как CSS для HTML.
 
 ### Автоматический обход входных данных
 
@@ -124,8 +189,7 @@ block('item')({ tag: 'li' });
 
 ### Работает на клиенте и сервере
 
-Вы можете использовать bem-xjst в любом браузере или на любой виртуальной машине
-JavaScript. Мы поддерживаем Node.js v0.10 и выше.
+`bem-xjst` можно использовать в браузере и в средах выполнения JavaScript, включая Node.js.
 
 ## Подробности
 
@@ -143,40 +207,50 @@ JavaScript. Мы поддерживаем Node.js v0.10 и выше.
 
 ### Online-песочница
 
-[Online demo](https://bem.github.io/bem-xjst/) позволяет вам делится ссылкой на
+[Online demo](https://bem.github.io/bem-xjst/) позволяет вам делиться ссылкой на
 примеры шаблонов и входных данных.
 
-### Установка npm пакета
+### Установка из GitHub
 
 Вам потребуется [Node.js](https://nodejs.org/) v0.10 или старше и [npm](https://www.npmjs.com/).
 
+Установите пакет напрямую из GitHub:
+
 ```bash
-npm install bem-xjst
+npm install github:rails-architect/bem-xjst
 ```
 
-Скопируйте [пример из документации](https://github.com/bem/bem-xjst/blob/master/docs/ru/2-quick-start.md#Простой-пример) или смотрите [простой пример](https://github.com/bem/bem-xjst/tree/master/examples/simple-page) в репозитории. Затем прочитайте [документацию](https://github.com/bem/bem-xjst/blob/master/docs/ru/) и начинайте экспериментировать с шаблонизатором.
+Чтобы установка была привязана к конкретной ветке или тегу, укажите его после `#`:
+
+```bash
+npm install github:rails-architect/bem-xjst#master
+```
+
+Скопируйте [пример из документации](https://github.com/rails-architect/bem-xjst/blob/master/docs/ru/2-quick-start.md#Простой-пример) или смотрите [простой пример](https://github.com/rails-architect/bem-xjst/tree/master/examples/simple-page) в репозитории. Затем прочитайте [документацию](https://github.com/rails-architect/bem-xjst/blob/master/docs/ru/) и начинайте экспериментировать с шаблонизатором.
 
 ## bem-xjst используется в продакшене?
 
-Да. Проекты компаний [Яндекс](https://company.yandex.ru/) и Альфа-Банк, а так же оперсорс проекты основанные на [bem-core](https://github.com/bem/bem-core) и [bem-components](https://github.com/bem/bem-components), которые тоже используют bem-xjst.
+Да. Проекты компаний [Яндекс](https://company.yandex.ru/) и Альфа-Банк, а также проекты с открытым исходным кодом основанные на [bem-core](https://github.com/bem/bem-core) и [bem-components](https://github.com/bem/bem-components), которые тоже используют bem-xjst.
+
+Это утверждение относится к исходному проекту [`bem/bem-xjst`](https://github.com/bem/bem-xjst) и не означает, что данный форк используется перечисленными организациями.
 
 ## Тест на производительность
 
-См. [readme](https://github.com/bem/bem-xjst/tree/master/bench).
+См. [readme](https://github.com/rails-architect/bem-xjst/tree/master/bench).
 
 ## Runtime линтер
 
-См. [readme](https://github.com/bem/bem-xjst/tree/master/runtime-lint).
+См. [readme](https://github.com/rails-architect/bem-xjst/tree/master/runtime-lint).
 
 ## Статический линтер и автоматическая миграция шаблонов
 
-См. [readme](https://github.com/bem/bem-xjst/tree/master/migration).
+См. [readme](https://github.com/rails-architect/bem-xjst/tree/master/migration).
 
 ## Ссылки
 
 * [Документация на bem.info](https://ru.bem.info/platform/bem-xjst/)
-* [Changelog](CHANGELOG.md) и [описание релизов](https://github.com/bem/bem-xjst/releases)
-* [Гайд для контрибьюторов](https://github.com/bem/bem-xjst/blob/master/CONTRIBUTING.md)
+* [Changelog](CHANGELOG.md) и [описание релизов](https://github.com/rails-architect/bem-xjst/releases)
+* [Гайд для контрибьюторов](https://github.com/rails-architect/bem-xjst/blob/master/CONTRIBUTING.md)
 * [Онлайн демо](https://bem.github.io/bem-xjst/) (you can share code snippets)
 * Twitter аккаунт: [@bemxjst](https://twitter.com/bemxjst)
-* [Гайд по миграции](https://github.com/bem/bem-xjst/wiki/Migration-guides) для всех мажорных версий
+* [Гайд по миграции](https://github.com/rails-architect/bem-xjst/wiki/Migration-guides) для всех мажорных версий
